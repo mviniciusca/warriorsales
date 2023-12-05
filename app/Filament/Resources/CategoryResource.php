@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use Filament\Forms;
+use Filament\Forms\Components\Section;
+use Filament\Tables;
+use Filament\Forms\Set;
+use App\Models\Category;
+use Filament\Forms\Form;
+use Filament\Tables\Table;
+use Illuminate\Support\Str;
+use Filament\Resources\Resource;
+use Filament\Tables\Filters\Filter;
+use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\CategoryResource\Pages;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\CategoryResource\RelationManagers;
+
+class CategoryResource extends Resource
+{
+    protected static ?string $model = Category::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-tag';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\TextInput::make('name')
+                    ->debounce(500)
+                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
+                    ->required(),
+                Forms\Components\TextInput::make('slug')
+                    ->readOnly()
+                    ->label('Slug')
+                    ->disabled()
+                    ->required(),
+                Forms\Components\FileUpload::make('bg_image')
+                    ->columnSpanFull()
+                    ->label('Background Image')
+                    ->image(),
+                Forms\Components\Textarea::make('description')
+                    ->columnSpanFull()
+                    ->label('Category Description')
+                    ->rows(6),
+                Section::make('Category Visibility')
+                    ->icon('heroicon-o-eye')
+                    ->description('Control the visibility of this category.')
+                    ->schema([
+                        Forms\Components\Toggle::make('is_active')
+                            ->label('Active'),
+                        Forms\Components\Toggle::make('is_menu')
+                            ->label('Visible in Menu'),
+                    ]),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('name')
+                    ->sortable()
+                    ->searchable(),
+                Tables\Columns\ToggleColumn::make('is_active')
+                    ->sortable()
+                    ->label('Active'),
+                Tables\Columns\ToggleColumn::make('is_menu')
+                    ->label('Visible in Menu'),
+            ])
+            ->defaultSort('name', 'asc')
+            ->filters([
+                Filter::make('is_active')
+                    ->label('Active')
+                    ->query(fn (Builder $query): Builder => $query->where('is_active', true)),
+                Filter::make('is_menu')
+                    ->label('Visible in Menu')
+                    ->query(fn (Builder $query): Builder => $query->where('is_menu', true)),
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ManageCategories::route('/'),
+        ];
+    }
+}

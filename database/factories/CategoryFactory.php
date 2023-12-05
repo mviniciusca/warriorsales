@@ -21,6 +21,8 @@ class CategoryFactory extends Factory
             'slug'        => $this->faker->slug,
             'bg_image'    => $this->faker->imageUrl(1280, 720),
             'description' => $this->faker->paragraph,
+            'is_active'   => $this->faker->boolean,
+            'is_menu'     => $this->faker->boolean,
         ];
     }
 }

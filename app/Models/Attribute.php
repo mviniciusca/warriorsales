@@ -11,6 +11,10 @@ class Attribute extends Model
     use HasFactory;
     protected $guarded = [];
 
+    /**
+     * Summary of product
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
     public function product()
     {
         return $this->belongsTo(Product::class);

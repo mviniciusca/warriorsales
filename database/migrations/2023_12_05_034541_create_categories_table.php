@@ -16,6 +16,8 @@ return new class () extends Migration {
             $table->string('slug')->unique();
             $table->string('bg_image')->nullable();
             $table->string('description')->nullable();
+            $table->boolean('is_active')->default(false);
+            $table->boolean('is_menu')->default(false);
             $table->timestamps();
         });
     }

@@ -12,11 +12,19 @@ class Product extends Model
     use HasFactory;
     protected $guarded = [];
 
+    /**
+     * Summary of attribute
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
     public function attribute()
     {
         return $this->hasOne(Attribute::class);
     }
 
+    /**
+     * Summary of category
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
     public function category()
     {
         return $this->belongsTo(Category::class);
