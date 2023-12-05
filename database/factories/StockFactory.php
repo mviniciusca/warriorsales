@@ -19,6 +19,8 @@ class StockFactory extends Factory
     {
         return [
             'quantity'          => $this->faker->numberBetween(1, 10),
+            'barcode'           => $this->faker->ean13,
+            'sku'               => $this->faker->unique()->ean13,
             'security_quantity' => $this->faker->numberBetween(1, 10),
         ];
     }

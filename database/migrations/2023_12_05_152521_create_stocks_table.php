@@ -13,8 +13,10 @@ return new class extends Migration {
         Schema::create('stocks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
-            $table->integer('quantity')->nullable();
-            $table->integer('security_quantity')->nullable();
+            $table->string('sku')->unique();
+            $table->string('barcode');
+            $table->integer('quantity');
+            $table->integer('security_quantity');
             $table->timestamps();
         });
     }

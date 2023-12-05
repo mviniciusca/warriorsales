@@ -2,26 +2,34 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ProductResource\Pages;
-use App\Filament\Resources\ProductResource\RelationManagers;
-use App\Models\Product;
 use Filament\Forms;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Form;
-use Filament\Forms\Set;
-use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Filters\Filter;
+use App\Models\Product;
+use Filament\Forms\Set;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Str;
+use Filament\Resources\Resource;
+use Filament\Tables\Filters\Filter;
+use Filament\Forms\Components\Section;
+use Filament\Tables\Filters\SelectFilter;
+use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\ProductResource\Pages;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\ProductResource\RelationManagers;
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    protected static ?string $navigationGroup = 'Store';
+
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::count();
+    }
 
     public static function form(Form $form): Form
     {
@@ -73,10 +81,13 @@ class ProductResource extends Resource
                     ->description('The stock will be used in the product details page.')
                     ->icon('heroicon-o-cube')
                     ->relationship('stock')
-                    ->columns(3)
+                    ->columns(4)
                     ->schema([
                         Forms\Components\TextInput::make('sku')
                             ->label('SKU')
+                            ->required(),
+                        Forms\Components\TextInput::make('barcode')
+                            ->label('Barcode')
                             ->required(),
                         Forms\Components\TextInput::make('quantity')
                             ->label('Stock Quantity')
@@ -132,18 +143,23 @@ class ProductResource extends Resource
                 Tables\Columns\ImageColumn::make('image')
                     ->size(80),
                 Tables\Columns\TextColumn::make('name')
+                    ->sortable()
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('brand.name')
+                    ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('category.name')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('price')
                     ->money()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('sku')
+                Tables\Columns\TextColumn::make('stock.sku')
                     ->label('SKU')
                     ->searchable(),
-                Tables\Columns\IconColumn::make('featured')
-                    ->boolean(),
+                Tables\Columns\ToggleColumn::make('featured')
+                    ->label('Featured'),
                 Tables\Columns\IconColumn::make('is_active')
+                    ->label('Availability')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
@@ -156,9 +172,18 @@ class ProductResource extends Resource
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
-                Filter::make('is_active')
-                    ->label('Active')
-                    ->query(fn (Builder $query): Builder => $query->where('is_active', true)),
+                SelectFilter::make('is_active')
+                    ->label('Product Status')
+                    ->options([
+                        true  => 'Available',
+                        false => 'Unavailable',
+                    ]),
+                SelectFilter::make('featured')
+                    ->label('Featured')
+                    ->options([
+                        true  => 'Featured',
+                        false => 'Not Featured',
+                    ]),
             ])
             ->actions([
                 //Tables\Actions\EditAction::make(),

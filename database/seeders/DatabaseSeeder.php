@@ -3,12 +3,11 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Models\Attribute;
+
+use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\Stock;
 use App\Models\User;
-use Database\Factories\StockFactory;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -24,6 +23,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Category::factory(5)->create();
+        Brand::factory(5)->create();
         Product::factory(10)
             ->hasAttribute(1)
             ->hasStock(1)
