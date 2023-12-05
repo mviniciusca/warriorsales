@@ -17,7 +17,10 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name'        => $this->faker->unique->word,
+            'slug'        => $this->faker->slug,
+            'bg_image'    => $this->faker->imageUrl(1280, 720),
+            'description' => $this->faker->paragraph,
         ];
     }
 }

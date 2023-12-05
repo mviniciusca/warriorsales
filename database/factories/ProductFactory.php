@@ -17,7 +17,15 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name'        => $this->faker->unique->word,
+            'slug'        => $this->faker->slug,
+            'price'       => $this->faker->randomFloat(2, 100, 1000),
+            'sku'         => $this->faker->numerify('SKU###'),
+            'image'       => $this->faker->imageUrl(1280, 720),
+            'description' => $this->faker->paragraph,
+            'featured'    => $this->faker->boolean,
+            'is_active'   => $this->faker->boolean,
+            'category_id' => $this->faker->numberBetween(1, 5),
         ];
     }
 }
