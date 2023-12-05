@@ -22,17 +22,18 @@ class CategoryResource extends Resource
     protected static ?string $model = Category::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
-
+    protected static ?string $navigationGroup = 'Store';
     protected static ?string $navigationParentItem = 'Products';
 
-    protected static ?string $navigationGroup = 'Store';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\TextInput::make('name')
+                    ->live()
                     ->debounce(500)
+                    ->lazy()
                     ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
                     ->required(),
                 Forms\Components\TextInput::make('slug')
@@ -44,10 +45,9 @@ class CategoryResource extends Resource
                     ->columnSpanFull()
                     ->label('Background Image')
                     ->image(),
-                Forms\Components\Textarea::make('description')
+                Forms\Components\RichEditor::make('description')
                     ->columnSpanFull()
-                    ->label('Category Description')
-                    ->rows(6),
+                    ->label('Category Description'),
                 Section::make('Category Visibility')
                     ->icon('heroicon-o-eye')
                     ->description('Control the visibility of this category.')

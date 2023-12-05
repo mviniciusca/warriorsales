@@ -41,6 +41,7 @@ class ProductResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->label('Product Name')
+                            ->columnSpanFull()
                             ->live()
                             ->lazy()
                             ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
@@ -48,6 +49,13 @@ class ProductResource extends Resource
                         Forms\Components\Select::make('category_id')
                             ->label('Category')
                             ->relationship('category', 'name')
+                            ->optionsLimit(5)
+                            ->searchable()
+                            ->searchDebounce(500)
+                            ->required(),
+                        Forms\Components\Select::make('brand_id')
+                            ->label('Brand')
+                            ->relationship('brand', 'name')
                             ->optionsLimit(5)
                             ->searchable()
                             ->searchDebounce(500)
