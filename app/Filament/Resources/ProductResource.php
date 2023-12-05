@@ -29,7 +29,7 @@ class ProductResource extends Resource
             ->schema([
                 Section::make('Product Information')
                     ->icon('heroicon-o-information-circle')
-                    ->columns(3)
+                    ->columns(4)
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->label('Product Name')
@@ -37,7 +37,8 @@ class ProductResource extends Resource
                             ->lazy()
                             ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
                             ->required(),
-                        Forms\Components\Select::make('category.name')
+                        Forms\Components\Select::make('category_id')
+                            ->label('Category')
                             ->relationship('category', 'name')
                             ->optionsLimit(5)
                             ->searchable()
@@ -45,15 +46,13 @@ class ProductResource extends Resource
                             ->required(),
                         Forms\Components\TextInput::make('slug')
                             ->label('Slug')
-                            ->readOnly()
-                            ->disabled(),
+                            ->disabled()
+                            ->dehydrated()
+                            ->required(),
                         Forms\Components\TextInput::make('price')
                             ->required()
                             ->numeric()
                             ->prefix('$'),
-                        Forms\Components\TextInput::make('sku')
-                            ->label('SKU')
-                            ->required(),
                         Forms\Components\RichEditor::make('description')
                             ->label('Product Description')
                             ->columnSpanFull()
@@ -69,6 +68,26 @@ class ProductResource extends Resource
                         Forms\Components\FileUpload::make('image')
                             ->image()
                             ->required(),
+                    ]),
+                Section::make('Inventory Information')
+                    ->description('The stock will be used in the product details page.')
+                    ->icon('heroicon-o-cube')
+                    ->relationship('stock')
+                    ->columns(3)
+                    ->schema([
+                        Forms\Components\TextInput::make('sku')
+                            ->label('SKU')
+                            ->required(),
+                        Forms\Components\TextInput::make('quantity')
+                            ->label('Stock Quantity')
+                            ->placeholder('The quantity in stock')
+                            ->required()
+                            ->numeric(),
+                        Forms\Components\TextInput::make('security_quantity')
+                            ->label('Stock Security Quantity')
+                            ->required()
+                            ->placeholder('The minimum quantity to be in stock')
+                            ->numeric(),
                     ]),
                 Section::make('Product Visibility')
                     ->icon('heroicon-o-eye')
@@ -88,7 +107,7 @@ class ProductResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('size')
                             ->label('Size (cm)'),
-                        Forms\Components\TagsInput::make('color')
+                        Forms\Components\TextInput::make('color')
                             ->label('Color'),
                         Forms\Components\TextInput::make('weight')
                             ->label('Weight (g)'),
@@ -135,6 +154,7 @@ class ProductResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Filter::make('is_active')
                     ->label('Active')
