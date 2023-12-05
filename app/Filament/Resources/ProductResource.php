@@ -34,18 +34,19 @@ class ProductResource extends Resource
                         Forms\Components\TextInput::make('name')
                             ->label('Product Name')
                             ->live()
-                            ->debounce(500)
+                            ->lazy()
                             ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
                             ->required(),
                         Forms\Components\Select::make('category.name')
                             ->relationship('category', 'name')
+                            ->optionsLimit(5)
                             ->searchable()
-                            ->optionsLimit(10)
+                            ->searchDebounce(500)
                             ->required(),
                         Forms\Components\TextInput::make('slug')
+                            ->label('Slug')
                             ->readOnly()
-                            ->disabled()
-                            ->required(),
+                            ->disabled(),
                         Forms\Components\TextInput::make('price')
                             ->required()
                             ->numeric()
