@@ -8,7 +8,8 @@ return new class () extends Migration {
     /**
      * Run the migrations.
      */
-    public function up(): void {
+    public function up(): void
+    {
         Schema::create('brands', function (Blueprint $table) {
             $table->id();
             $table->string('name');
@@ -19,13 +20,14 @@ return new class () extends Migration {
             $table->text('description')->nullable();
             $table->boolean('is_active')->default(false);
             $table->timestamps();
-            });
-        }
+        });
+    }
 
     /**
      * Reverse the migrations.
      */
-    public function down(): void {
+    public function down(): void
+    {
         Schema::dropIfExists('brands');
-        }
-    };
+    }
+};

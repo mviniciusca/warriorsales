@@ -14,13 +14,15 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
-class StockResource extends Resource {
+class StockResource extends Resource
+{
     protected static ?string $model = Stock::class;
     protected static ?string $navigationGroup = 'Store';
     protected static ?string $navigationParentItem = 'Products';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationLabel = 'Stock';
-    public static function form(Form $form): Form {
+    public static function form(Form $form): Form
+    {
         return $form
             ->schema([
                 Section::make('Product Overview')
@@ -77,7 +79,8 @@ class StockResource extends Resource {
             ]);
     }
 
-    public static function table(Table $table): Table {
+    public static function table(Table $table): Table
+    {
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('product.image')
@@ -127,7 +130,8 @@ class StockResource extends Resource {
             ]);
     }
 
-    public static function getPages(): array {
+    public static function getPages(): array
+    {
         return [
             'index' => Pages\ManageStocks::route('/'),
         ];

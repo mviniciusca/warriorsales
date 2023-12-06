@@ -12,11 +12,13 @@ use App\Models\StockSetting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class DatabaseSeeder extends Seeder {
+class DatabaseSeeder extends Seeder
+{
     /**
      * Seed the application's database.
      */
-    public function run(): void {
+    public function run(): void
+    {
         User::factory()->create([
             'name'  => 'Sales',
             'email' => 'sales@test.dev',

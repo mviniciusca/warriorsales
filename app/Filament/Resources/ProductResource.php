@@ -30,7 +30,6 @@ class ProductResource extends Resource
     {
         return static::getModel()::count();
     }
-
     public static function form(Form $form): Form
     {
         return $form
@@ -91,14 +90,13 @@ class ProductResource extends Resource
                     ->relationship('stock')
                     ->columns(4)
                     ->schema([
-                        Forms\Components\Select::make('stock.status')
+                        Forms\Components\Select::make('status')
                             ->label('Stock Status')
                             ->options([
-                                'in stock'     => 'In Stock',
-                                'out of stock' => 'Out of Stock',
-                                'low stock'    => 'Low Stock',
-                                'pre-order'    => 'Pre-Order',
-                                'back-order'   => 'Back-Order',
+                                'in-stock' => 'In Stock',
+                                'out-of-stock' => 'Out of Stock',
+                                'low-stock' => 'Low Stock',
+                                'pre-order' => 'Pre-Order',
                                 'discontinued' => 'Discontinued',
                             ])
                             ->required(),
@@ -154,7 +152,6 @@ class ProductResource extends Resource
                     ]),
             ]);
     }
-
     public static function table(Table $table): Table
     {
         return $table
@@ -175,8 +172,6 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('stock.sku')
                     ->label('SKU')
                     ->searchable(),
-                Tables\Columns\ToggleColumn::make('featured')
-                    ->label('Featured'),
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Availability')
                     ->boolean(),
@@ -194,13 +189,13 @@ class ProductResource extends Resource
                 SelectFilter::make('is_active')
                     ->label('Product Status')
                     ->options([
-                        true  => 'Available',
+                        true => 'Available',
                         false => 'Unavailable',
                     ]),
                 SelectFilter::make('featured')
                     ->label('Featured')
                     ->options([
-                        true  => 'Featured',
+                        true => 'Featured',
                         false => 'Not Featured',
                     ]),
             ])
@@ -224,9 +219,10 @@ class ProductResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => Pages\ListProducts::route('/'),
+            'index' => Pages\ListProducts::route('/'),
             'create' => Pages\CreateProduct::route('/create'),
-            'edit'   => Pages\EditProduct::route('/{record}/edit'),
+            'edit' => Pages\EditProduct::route('/{record}/edit'),
         ];
     }
+
 }

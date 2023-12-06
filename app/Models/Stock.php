@@ -7,7 +7,8 @@ use App\Models\StockSetting;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Stock extends Model {
+class Stock extends Model
+{
     use HasFactory;
     protected $guarded = [];
 
@@ -15,7 +16,8 @@ class Stock extends Model {
      * Summary of product
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function product() {
+    public function product()
+    {
         return $this->belongsTo(Product::class);
     }
 
@@ -23,7 +25,8 @@ class Stock extends Model {
      * Summary of stockSetting
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function stockSetting() {
+    public function stockSetting()
+    {
         return $this->hasOne(StockSetting::class);
     }
 }

@@ -9,7 +9,8 @@ use App\Models\Stock;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Product extends Model {
+class Product extends Model
+{
     use HasFactory;
     protected $guarded = [];
 
@@ -17,7 +18,8 @@ class Product extends Model {
      * Summary of attribute
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function attribute() {
+    public function attribute()
+    {
         return $this->hasOne(Attribute::class);
     }
 
@@ -25,7 +27,8 @@ class Product extends Model {
      * Summary of category
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function category() {
+    public function category()
+    {
         return $this->belongsTo(Category::class);
     }
 
@@ -33,7 +36,8 @@ class Product extends Model {
      * Summary of stock
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function stock() {
+    public function stock()
+    {
         return $this->hasOne(Stock::class);
     }
 
@@ -41,7 +45,8 @@ class Product extends Model {
      * Summary of brand
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function brand() {
+    public function brand()
+    {
         return $this->belongsTo(Brand::class);
     }
 
