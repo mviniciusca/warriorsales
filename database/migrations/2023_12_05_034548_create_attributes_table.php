@@ -8,8 +8,7 @@ return new class () extends Migration {
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
+    public function up(): void {
         Schema::create('attributes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
@@ -22,14 +21,13 @@ return new class () extends Migration {
             $table->string('voltage')->nullable();
             $table->string('warranty')->nullable();
             $table->timestamps();
-        });
-    }
+            });
+        }
 
     /**
      * Reverse the migrations.
      */
-    public function down(): void
-    {
+    public function down(): void {
         Schema::dropIfExists('attributes');
-    }
-};
+        }
+    };

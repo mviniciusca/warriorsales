@@ -6,6 +6,7 @@ use App\Filament\Resources\StockResource\Pages;
 use App\Filament\Resources\StockResource\RelationManagers;
 use App\Models\Stock;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -25,9 +26,18 @@ class StockResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('product_id')
-                    ->required()
-                    ->numeric(),
+                Section::make()
+                    ->description('Product Quickview')
+
+                    ->relationship('product', 'name')
+                    ->schema([
+                        Forms\Components\TextInput::make('name')
+                            ->disabled()
+                            ->label('Product Name'),
+                        Forms\Components\TextInput::make('is_active')
+                            ->disabled()
+                            ->label('Stock Availability'),
+                    ])->columns(2),
                 Forms\Components\TextInput::make('sku')
                     ->label('SKU')
                     ->required(),
@@ -39,6 +49,23 @@ class StockResource extends Resource
                 Forms\Components\TextInput::make('security_quantity')
                     ->required()
                     ->numeric(),
+
+                Section::make()
+                    ->description('Stock Settings')
+                    ->relationship('stockSetting')
+                    ->columns(2)
+                    ->schema([
+                        Forms\Components\TextInput::make('stock_status')
+                            ->label('Stock Status')
+                            ->required(),
+                        Forms\Components\TextInput::make('stock_availability_date')
+                            ->label('Stock Availability Date')
+                            ->required(),
+                        Forms\Components\TextInput::make('stock_eda')
+                            ->label('Stock EDA')
+                            ->required(),
+                    ]),
+
             ]);
     }
 
@@ -49,10 +76,17 @@ class StockResource extends Resource
                 Tables\Columns\TextColumn::make('product.name')
                     ->label('Product Name')
                     ->sortable(),
+                Tables\Columns\IconColumn::make('product.is_active')
+                    ->boolean()
+                    ->trueIcon('heroicon-o-check-badge')
+                    ->falseIcon('heroicon-o-x-mark')
+                    ->label('Stock Availability')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('quantity')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('security_quantity')
+                    ->label('Security Quantity')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('sku')

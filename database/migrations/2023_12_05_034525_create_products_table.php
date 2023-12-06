@@ -8,28 +8,25 @@ return new class () extends Migration {
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
+    public function up(): void {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
             $table->decimal('price', 10, 2);
             $table->string('image');
-            $table->string('description');
+            $table->text('description');
             $table->boolean('featured')->default(false);
             $table->boolean('is_active')->default(false);
-            $table->foreignId('category_id')->constrained()->onDelete('cascade');
-            $table->foreignId('brand_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('category_id');
+            $table->foreignId('brand_id')->nullable();
             $table->timestamps();
         });
     }
-
     /**
      * Reverse the migrations.
      */
-    public function down(): void
-    {
+    public function down(): void {
         Schema::dropIfExists('products');
     }
 };

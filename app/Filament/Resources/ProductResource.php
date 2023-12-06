@@ -91,6 +91,17 @@ class ProductResource extends Resource
                     ->relationship('stock')
                     ->columns(4)
                     ->schema([
+                        Forms\Components\Select::make('stock.status')
+                            ->label('Stock Status')
+                            ->options([
+                                'in stock'     => 'In Stock',
+                                'out of stock' => 'Out of Stock',
+                                'low stock'    => 'Low Stock',
+                                'pre-order'    => 'Pre-Order',
+                                'back-order'   => 'Back-Order',
+                                'discontinued' => 'Discontinued',
+                            ])
+                            ->required(),
                         Forms\Components\TextInput::make('sku')
                             ->label('SKU')
                             ->required(),
