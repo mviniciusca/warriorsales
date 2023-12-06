@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Category::factory(5)->create();
-        Brand::factory(5)->create();
+        Brand::factory(15)->create();
         Product::factory(10)
             ->hasAttribute(1)
             ->hasStock()

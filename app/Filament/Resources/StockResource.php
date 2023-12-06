@@ -32,14 +32,12 @@ class StockResource extends Resource
                             ->disabled()
                             ->label('Product Name'),
                         Forms\Components\Toggle::make('is_active')
-                            ->disabled()
                             ->inline(false)
                             ->onColor('success')
                             ->offColor('danger')
                             ->label('Product Availability'),
                     ])
                     ->columns(2),
-
                 Section::make('Stock Details')
                     ->columns(2)
                     ->schema([
@@ -56,7 +54,6 @@ class StockResource extends Resource
                             ->label('Barcode')
                             ->required(),
                     ]),
-
                 Section::make('Stock Control')
                     ->relationship('stockSetting')
                     ->columns(3)
@@ -93,6 +90,7 @@ class StockResource extends Resource
                     ->trueIcon('heroicon-o-check-badge')
                     ->falseIcon('heroicon-o-x-mark')
                     ->label('Availability')
+                    ->alignCenter()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('quantity')
                     ->label('Quantity')
@@ -115,7 +113,7 @@ class StockResource extends Resource
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-            ])
+            ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])

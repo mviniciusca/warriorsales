@@ -21,10 +21,7 @@ class Stock extends Model
         return $this->belongsTo(Product::class);
     }
 
-    /**
-     * Summary of stockSetting
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
-     */
+
     public function stockSetting()
     {
         return $this->hasOne(StockSetting::class);

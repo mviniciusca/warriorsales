@@ -90,15 +90,8 @@ class ProductResource extends Resource
                     ->relationship('stock')
                     ->columns(4)
                     ->schema([
-                        Forms\Components\Select::make('status')
-                            ->label('Stock Status')
-                            ->options([
-                                'in-stock' => 'In Stock',
-                                'out-of-stock' => 'Out of Stock',
-                                'low-stock' => 'Low Stock',
-                                'pre-order' => 'Pre-Order',
-                                'discontinued' => 'Discontinued',
-                            ])
+                        Forms\Components\TextInput::make('status')
+                            ->label('Status')
                             ->required(),
                         Forms\Components\TextInput::make('sku')
                             ->label('SKU')
@@ -155,26 +148,31 @@ class ProductResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->striped()
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
-                    ->size(80),
+                    ->label(''),
                 Tables\Columns\TextColumn::make('name')
                     ->sortable()
                     ->searchable(),
+                Tables\Columns\IconColumn::make('is_active')
+                    ->label('Availability')
+                    ->alignCenter()
+                    ->boolean(),
                 Tables\Columns\TextColumn::make('brand.name')
                     ->sortable()
                     ->searchable(),
                 Tables\Columns\TextColumn::make('category.name')
+                    ->alignCenter()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('price')
                     ->money()
+                    ->alignCenter()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('stock.sku')
+                    ->alignCenter()
                     ->label('SKU')
                     ->searchable(),
-                Tables\Columns\IconColumn::make('is_active')
-                    ->label('Availability')
-                    ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -224,5 +222,4 @@ class ProductResource extends Resource
             'edit' => Pages\EditProduct::route('/{record}/edit'),
         ];
     }
-
 }

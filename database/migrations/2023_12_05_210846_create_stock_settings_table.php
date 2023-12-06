@@ -4,7 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class () extends Migration {
+return new class() extends Migration
+{
     /**
      * Run the migrations.
      */
@@ -14,7 +15,7 @@ return new class () extends Migration {
             $table->id();
             $table->foreignId('stock_id')->constrained()->onDelete('cascade');
             $table->string('stock_status');
-            $table->dateTime('stock_availability_date')->default(now());
+            $table->dateTime('stock_availability_date')->nullable()->default(now());
             $table->dateTime('stock_eda')->nullable();
             $table->timestamps();
         });

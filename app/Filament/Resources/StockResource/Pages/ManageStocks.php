@@ -10,7 +10,7 @@ class ManageStocks extends ManageRecords
 {
     protected static string $resource = StockResource::class;
 
-    protected static ?string $title = 'Stock Fast Management';
+    protected static ?string $title = 'Stock Management';
 
     protected function getHeaderActions(): array
     {

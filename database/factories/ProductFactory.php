@@ -17,7 +17,7 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->unique->word,
+            'name' => $this->faker->company,
             'slug' => $this->faker->slug,
             'price' => $this->faker->randomFloat(2, 100, 1000),
             'image' => 'https://tailwindui.com/img/ecommerce-images/category-page-07-product-0'
