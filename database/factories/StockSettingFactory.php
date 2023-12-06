@@ -15,9 +15,9 @@ class StockSettingFactory extends Factory {
      */
     public function definition(): array {
         return [
-            'stock_status'            => $this->faker->randomElement([ 'in stock', 'out of stock', 'low stock', 'pre-order', 'back-order', 'discontinued' ]),
+            'stock_status' => $this->faker->randomElement(['in-stock', 'out-of-stock', 'low-stock', 'pre-order', 'discontinued']),
             'stock_availability_date' => $this->faker->dateTimeBetween('now', '+1 year'),
-            'stock_eda'               => $this->faker->dateTimeBetween('now', '+1 year'),
+            'stock_eda' => $this->faker->dateTimeBetween('now', '+1 year'),
         ];
     }
 }

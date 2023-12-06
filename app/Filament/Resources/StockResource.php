@@ -14,65 +14,74 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
-class StockResource extends Resource
-{
+class StockResource extends Resource {
     protected static ?string $model = Stock::class;
     protected static ?string $navigationGroup = 'Store';
     protected static ?string $navigationParentItem = 'Products';
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationLabel = 'Inventory';
-    protected static ?string $title = 'Stock Management';
-    public static function form(Form $form): Form
-    {
+    protected static ?string $navigationLabel = 'Stock';
+    public static function form(Form $form): Form {
         return $form
             ->schema([
-                Section::make()
-                    ->description('Product Quickview')
-
-                    ->relationship('product', 'name')
+                Section::make('Product Overview')
+                    ->relationship('product')
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->disabled()
                             ->label('Product Name'),
-                        Forms\Components\TextInput::make('is_active')
+                        Forms\Components\Toggle::make('is_active')
                             ->disabled()
-                            ->label('Stock Availability'),
-                    ])->columns(2),
-                Forms\Components\TextInput::make('sku')
-                    ->label('SKU')
-                    ->required(),
-                Forms\Components\TextInput::make('barcode')
-                    ->required(),
-                Forms\Components\TextInput::make('quantity')
-                    ->required()
-                    ->numeric(),
-                Forms\Components\TextInput::make('security_quantity')
-                    ->required()
-                    ->numeric(),
+                            ->inline(false)
+                            ->onColor('success')
+                            ->offColor('danger')
+                            ->label('Product Availability'),
+                    ])
+                    ->columns(2),
 
-                Section::make()
-                    ->description('Stock Settings')
-                    ->relationship('stockSetting')
+                Section::make('Stock Details')
                     ->columns(2)
                     ->schema([
-                        Forms\Components\TextInput::make('stock_status')
-                            ->label('Stock Status')
+                        Forms\Components\TextInput::make('quantity')
+                            ->label('Quantity')
                             ->required(),
-                        Forms\Components\TextInput::make('stock_availability_date')
-                            ->label('Stock Availability Date')
+                        Forms\Components\TextInput::make('security_quantity')
+                            ->label('Security Quantity')
                             ->required(),
-                        Forms\Components\TextInput::make('stock_eda')
-                            ->label('Stock EDA')
+                        Forms\Components\TextInput::make('sku')
+                            ->label('SKU')
+                            ->required(),
+                        Forms\Components\TextInput::make('barcode')
+                            ->label('Barcode')
                             ->required(),
                     ]),
 
+                Section::make('Stock Control')
+                    ->relationship('stockSetting')
+                    ->columns(3)
+                    ->schema([
+                        Forms\Components\Select::make('stock_status')
+                            ->options([
+                                'in-stock' => 'In Stock',
+                                'out-of-stock' => 'Out of Stock',
+                                'pre-order' => 'Pre-Order',
+                                'low-stock' => 'Low Stock',
+                                'discontinued' => 'Discontinued',
+                            ])
+                            ->label('Stock Status')
+                            ->required(),
+                        Forms\Components\DateTimePicker::make('stock_eda')
+                            ->label('Stock EDA'),
+                        Forms\Components\DateTimePicker::make('stock_availability_date')
+                            ->label('Sell Estimated Date'),
+                    ]),
             ]);
     }
 
-    public static function table(Table $table): Table
-    {
+    public static function table(Table $table): Table {
         return $table
             ->columns([
+                Tables\Columns\ImageColumn::make('product.image')
+                    ->label(''),
                 Tables\Columns\TextColumn::make('product.name')
                     ->label('Product Name')
                     ->sortable(),
@@ -80,9 +89,10 @@ class StockResource extends Resource
                     ->boolean()
                     ->trueIcon('heroicon-o-check-badge')
                     ->falseIcon('heroicon-o-x-mark')
-                    ->label('Stock Availability')
+                    ->label('Availability')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('quantity')
+                    ->label('Quantity')
                     ->numeric()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('security_quantity')
@@ -117,8 +127,7 @@ class StockResource extends Resource
             ]);
     }
 
-    public static function getPages(): array
-    {
+    public static function getPages(): array {
         return [
             'index' => Pages\ManageStocks::route('/'),
         ];

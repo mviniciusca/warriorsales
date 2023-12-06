@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Stock;
 use App\Models\StockSetting;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -25,4 +26,14 @@ class StockFactory extends Factory {
         ];
     }
 
+
+    /**
+     * Summary of configure
+     * @return StockFactory
+     */
+    public function configure(): static {
+        return $this->afterCreating(function (Stock $stock) {
+            StockSetting::factory()->create(['stock_id' => $stock->id]);
+        });
+    }
 }
