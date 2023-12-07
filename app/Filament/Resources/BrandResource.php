@@ -42,6 +42,7 @@ class BrandResource extends Resource
                     ->required(),
                 Forms\Components\TextInput::make('slug')
                     ->readOnly()
+                    ->dehydrated()
                     ->required(),
                 Forms\Components\TextInput::make('website')
                     ->columnSpanFull(),

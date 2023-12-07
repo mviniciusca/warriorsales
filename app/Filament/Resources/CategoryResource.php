@@ -42,6 +42,7 @@ class CategoryResource extends Resource
                 Forms\Components\TextInput::make('slug')
                     ->readOnly()
                     ->label('Slug')
+                    ->dehydrated()
                     ->disabled()
                     ->required(),
                 Forms\Components\FileUpload::make('bg_image')

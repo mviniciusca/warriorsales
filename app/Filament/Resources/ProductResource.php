@@ -11,13 +11,19 @@ use Filament\Tables\Table;
 use Illuminate\Support\Str;
 use Filament\Resources\Resource;
 use Filament\Tables\Filters\Filter;
+use Filament\Forms\Components\Group;
 use Filament\Forms\Components\Section;
+use Filament\Tables\Actions\ActionGroup;
 use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\ProductResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\ProductResource\RelationManagers;
-use Filament\Tables\Actions\ActionGroup;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 
 class ProductResource extends Resource
 {
@@ -35,116 +41,137 @@ class ProductResource extends Resource
     {
         return $form
             ->schema([
-                Section::make('Product Information')
-                    ->icon('heroicon-o-information-circle')
-                    ->columns(4)
+                Group::make()
                     ->schema([
-                        Forms\Components\TextInput::make('name')
-                            ->label('Product Name')
-                            ->columnSpanFull()
-                            ->live()
-                            ->lazy()
-                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
-                            ->required(),
-                        Forms\Components\Select::make('category_id')
-                            ->label('Category')
-                            ->relationship('category', 'name')
-                            ->optionsLimit(5)
-                            ->searchable()
-                            ->searchDebounce(500)
-                            ->required(),
-                        Forms\Components\Select::make('brand_id')
-                            ->label('Brand')
-                            ->relationship('brand', 'name')
-                            ->optionsLimit(5)
-                            ->searchable()
-                            ->searchDebounce(500)
-                            ->required(),
-                        Forms\Components\TextInput::make('slug')
-                            ->label('Slug')
-                            ->disabled()
-                            ->dehydrated()
-                            ->required(),
-                        Forms\Components\TextInput::make('price')
-                            ->required()
-                            ->numeric()
-                            ->prefix('$'),
-                        Forms\Components\RichEditor::make('description')
-                            ->label('Product Description')
-                            ->columnSpanFull()
-                            ->required(),
-                    ]),
-                Section::make('Product Image')
-                    ->description('The image will be used in the product details page.')
-                    ->icon('heroicon-o-photo')
-                    ->collapsible()
-                    ->collapsed()
-                    ->columns(1)
+                        Section::make('Product Information')
+                            ->icon('heroicon-o-information-circle')
+                            ->schema([
+
+                                TextInput::make('name')
+                                    ->label('Product Name')
+                                    ->live()
+                                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
+                                    ->lazy()
+                                    ->required(),
+
+                                TextInput::make('slug')
+                                    ->prefix('URL')
+                                    ->suffix('.html')
+                                    ->required()
+                                    ->readOnly(),
+
+                                RichEditor::make('description')
+                                    ->required()
+                                    ->columnSpanFull(),
+                            ])->columns(2),
+
+                        Section::make('Inventory')
+                            ->icon('heroicon-o-cube')
+                            ->relationship('stock')
+                            ->schema([
+                                TextInput::make('sku')
+                                    ->required(),
+                                TextInput::make('barcode')
+                                    ->required(),
+                                TextInput::make('quantity')
+                                    ->integer()
+                                    ->required(),
+                                TextInput::make('security_quantity')
+                                    ->integer()
+                                    ->required(),
+                            ])->columns(2),
+
+                        Section::make('Product Attributes')
+                            ->relationship('attribute')
+                            ->icon('heroicon-o-bookmark')
+                            ->schema([
+                                TextInput::make('weight')
+                                    ->label('Weight (g)'),
+                                TextInput::make('size')
+                                    ->label('Size (cm)'),
+                                TextInput::make('capacity')
+                                    ->label('Capacity (ml)'),
+                                TextInput::make('color')
+                                    ->label('Color'),
+                                TextInput::make('power')
+                                    ->label('Power (W)'),
+                                TextInput::make('voltage')
+                                    ->label('Voltage (V)'),
+                                TextInput::make('dimension')
+                                    ->label('Dimension (cm)'),
+                                TextInput::make('warranty')
+                                    ->label('Warranty (month)'),
+                            ])->columns(4),
+
+
+
+                    ])->columnSpan(2),
+                Group::make()
                     ->schema([
-                        Forms\Components\FileUpload::make('image')
-                            ->image()
-                            ->required(),
-                    ]),
-                Section::make('Inventory Information')
-                    ->description('The stock will be used in the product details page.')
-                    ->icon('heroicon-o-cube')
-                    ->relationship('stock')
-                    ->columns(4)
-                    ->schema([
-                        Forms\Components\TextInput::make('status')
-                            ->label('Status')
-                            ->required(),
-                        Forms\Components\TextInput::make('sku')
-                            ->label('SKU')
-                            ->required(),
-                        Forms\Components\TextInput::make('barcode')
-                            ->label('Barcode')
-                            ->required(),
-                        Forms\Components\TextInput::make('quantity')
-                            ->label('Stock Quantity')
-                            ->placeholder('The quantity in stock')
-                            ->required()
-                            ->numeric(),
-                        Forms\Components\TextInput::make('security_quantity')
-                            ->label('Stock Security Quantity')
-                            ->required()
-                            ->placeholder('The minimum quantity to be in stock')
-                            ->numeric(),
-                    ]),
-                Section::make('Product Visibility')
-                    ->icon('heroicon-o-eye')
-                    ->columns(2)
-                    ->description('Control the visibility of this product.')
-                    ->schema([
-                        Forms\Components\Toggle::make('featured')
-                            ->label('Featured'),
-                        Forms\Components\Toggle::make('is_active')
-                            ->label('Active'),
-                    ]),
-                Section::make('Product Attributes')
-                    ->description('All attributes are optional.')
-                    ->columns(4)
-                    ->icon('heroicon-o-tag')
-                    ->relationship('attribute')
-                    ->schema([
-                        Forms\Components\TextInput::make('size')
-                            ->label('Size (cm)'),
-                        Forms\Components\TextInput::make('color')
-                            ->label('Color'),
-                        Forms\Components\TextInput::make('weight')
-                            ->label('Weight (g)'),
-                        Forms\Components\TextInput::make('capacity')
-                            ->label('Capacity (ml)'),
-                        Forms\Components\TextInput::make('dimension')
-                            ->label('Dimensions (cm)'),
-                        Forms\Components\TextInput::make('power')
-                            ->label('Power (W)'),
-                        Forms\Components\TextInput::make('voltage')
-                            ->label('Voltage (V)'),
-                        Forms\Components\TextInput::make('warranty')
-                            ->label('Warranty (mouths)'),
-                    ]),
-            ]);
+
+                        Section::make('Pricing')
+                            ->icon('heroicon-o-currency-dollar')
+                            ->schema([
+                                TextInput::make('price')
+                                    ->prefix('$')
+                                    ->required(),
+                            ])->columns(2),
+
+                        Section::make('Product Image')
+                            ->icon('heroicon-o-photo')
+                            ->schema([
+                                FileUpload::make('image')
+                                    ->image()
+                                    ->directory('product')
+                                    ->label('')
+                                    ->required(),
+                            ])->collapsed(),
+
+
+                        Section::make('Product Visibility')
+                            ->icon('heroicon-o-eye')
+                            ->description('Control the visibility of this product.')
+                            ->schema([
+
+                                Toggle::make('is_active')
+                                    ->label('Availability')
+                                    ->inline(false)
+                                    ->required(),
+
+                                Toggle::make('featured')
+                                    ->label('Featured')
+                                    ->inline(false)
+                                    ->required(),
+                            ])->columns(2),
+
+                        Section::make('Category & Brand')
+                            ->icon('heroicon-o-tag')
+                            ->schema([
+
+                                Select::make('category_id')
+                                    ->label('Category')
+                                    ->relationship('category', 'name')
+                                    ->searchable()
+                                    ->searchDebounce(500)
+                                    ->required(),
+
+                                Select::make('brand_id')
+                                    ->label('Brand')
+                                    ->relationship('brand', 'name')
+                                    ->searchable()
+                                    ->searchDebounce(500),
+                            ]),
+
+                        Section::make('SEO')
+                            ->icon('heroicon-o-key')
+                            ->schema([
+                                TextInput::make('meta_title')
+                                    ->required(),
+                                TextInput::make('meta_description')
+                                    ->required(),
+                            ]),
+                    ])->columnSpan(1),
+            ])->columns(3);
     }
     public static function table(Table $table): Table
     {
