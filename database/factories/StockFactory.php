@@ -20,11 +20,10 @@ class StockFactory extends Factory
     public function definition(): array
     {
         return [
-            'quantity' => $this->faker->numberBetween(1, 10),
+            'quantity' => $this->faker->numberBetween(0, 100),
             'barcode' => $this->faker->ean13,
             'sku' => $this->faker->unique()->ean13,
             'security_quantity' => $this->faker->numberBetween(1, 10),
-            'status' => $this->faker->randomElement(['in stock', 'out of stock', 'low stock', 'pre-order', 'back-order', 'discontinued']),
         ];
     }
 

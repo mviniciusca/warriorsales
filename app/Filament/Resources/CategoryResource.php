@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use Filament\Forms;
-use Filament\Forms\Components\Section;
 use Filament\Tables;
 use Filament\Forms\Set;
 use App\Models\Category;
@@ -12,6 +11,10 @@ use Filament\Tables\Table;
 use Illuminate\Support\Str;
 use Filament\Resources\Resource;
 use Filament\Tables\Filters\Filter;
+use Filament\Forms\Components\Section;
+use Filament\Tables\Actions\EditAction;
+use Filament\Tables\Actions\ActionGroup;
+use Filament\Tables\Actions\DeleteAction;
 use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\CategoryResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -69,8 +72,10 @@ class CategoryResource extends Resource
                     ->searchable(),
                 Tables\Columns\ToggleColumn::make('is_active')
                     ->sortable()
+                    ->alignCenter()
                     ->label('Active'),
                 Tables\Columns\ToggleColumn::make('is_menu')
+                    ->alignCenter()
                     ->label('Visible in Menu'),
             ])
             ->defaultSort('name', 'asc')
@@ -83,8 +88,10 @@ class CategoryResource extends Resource
                     ->query(fn (Builder $query): Builder => $query->where('is_menu', true)),
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                ActionGroup::make([
+                    EditAction::make(),
+                    DeleteAction::make(),
+                ])
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

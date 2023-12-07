@@ -68,14 +68,15 @@ class BrandResource extends Resource
                 Stack::make([
                     ImageColumn::make('logo')
                         ->alignCenter()
-                        ->size(100)
+                        ->size(150)
                         ->columnSpanFull()
                 ]),
                 View::make('brands.table.list-content')
             ])->contentGrid([
-                'md' => 2,
-                'lg' => 5,
-            ])
+                'md' => 3,
+                'lg' => 4,
+                'xl' => 5,
+            ])->defaultPaginationPageOption(25)
             ->filters([
                 //
             ])

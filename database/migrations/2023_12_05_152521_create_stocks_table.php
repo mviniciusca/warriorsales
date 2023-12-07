@@ -16,7 +16,6 @@ return new class () extends Migration {
             $table->string('sku')->unique();
             $table->string('barcode');
             $table->integer('quantity');
-            $table->string('status');
             $table->integer('security_quantity');
             $table->timestamps();
         });
