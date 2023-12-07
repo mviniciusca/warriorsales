@@ -12,18 +12,20 @@ use Illuminate\Support\Str;
 use Filament\Resources\Resource;
 use Filament\Tables\Filters\Filter;
 use Filament\Forms\Components\Group;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Section;
+use Filament\Forms\Components\TextInput;
 use Filament\Tables\Actions\ActionGroup;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
 use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
+use Filament\Forms\Components\DateTimePicker;
 use App\Filament\Resources\ProductResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\ProductResource\RelationManagers;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 
 class ProductResource extends Resource
 {
@@ -90,7 +92,6 @@ class ProductResource extends Resource
                                     ->directory('product/image-gallery')
                                     ->reorderable()
                                     ->label('')
-                                    ->required()
                                     ->columnSpan(5),
                             ])->collapsed()->columns(6),
 
@@ -98,25 +99,66 @@ class ProductResource extends Resource
                             ->icon('heroicon-o-cube')
                             ->relationship('stock')
                             ->schema([
-                                TextInput::make('sku')
-                                    ->placeholder('---')
-                                    ->label('SKU')
-                                    ->helperText('Stock Keeping Unit')
-                                    ->required(),
-                                TextInput::make('barcode')
-                                    ->placeholder('---')
-                                    ->helperText('Leave blank if you don\'t have a barcode.'),
-                                TextInput::make('quantity')
-                                    ->placeholder('---')
-                                    ->helperText('The current quantity of this product in stock.')
-                                    ->integer()
-                                    ->required(),
-                                TextInput::make('security_quantity')
-                                    ->placeholder('---')
-                                    ->helperText('The minimum quantity of this product that should be in stock.')
-                                    ->integer()
-                                    ->required(),
-                            ])->columns(2),
+                                Group::make()
+                                    ->relationship('stockSetting')
+                                    ->schema([
+
+                                        Select::make('stock_status')
+                                            ->label('Stock Status')
+                                            ->helperText('The stock status of this product.')
+                                            ->default('in-stock')
+                                            ->options([
+                                                'in-stock' => 'In Stock',
+                                                'out-of-stock' => 'Out of Stock',
+                                                'pre-order' => 'Pre Order',
+                                                'low-stock' => 'Low Stock',
+                                                'discontinued' => 'Discontinued',
+                                            ])
+                                            ->required(),
+
+                                        DatePicker::make('stock_availability_date')
+                                            ->label('Selling Date')
+                                            ->timezone('America/Sao_Paulo')
+                                            ->native(false)
+                                            ->displayFormat('d/m/Y')
+                                            ->seconds(false)
+                                            ->default(now())
+                                            ->helperText('The date when this product will be available for selling.')
+                                            ->required(),
+
+                                        DatePicker::make('stock_eda')
+                                            ->label('Stock Estimated Date of Arrival')
+                                            ->timezone('America/Sao_Paulo')
+                                            ->native(false)
+                                            ->displayFormat('d/m/Y')
+                                            ->seconds(false)
+                                            ->default(now())
+                                            ->helperText('The date when this product will be available in stock. This information is not visible to the customer.')
+                                            ->required(),
+                                    ]),
+
+                                Group::make()
+                                    ->schema([
+                                        TextInput::make('sku')
+                                            ->placeholder('---')
+                                            ->label('SKU')
+                                            ->helperText('Stock Keeping Unit')
+                                            ->required(),
+                                        TextInput::make('barcode')
+                                            ->placeholder('---')
+                                            ->helperText('Leave blank if you don\'t have a barcode.'),
+                                        TextInput::make('quantity')
+                                            ->placeholder('---')
+                                            ->helperText('The current quantity of this product in stock.')
+                                            ->integer()
+                                            ->required(),
+                                        TextInput::make('security_quantity')
+                                            ->placeholder('---')
+                                            ->helperText('The minimum quantity of this product that should be in stock.')
+                                            ->integer()
+                                            ->required(),
+                                    ])
+                            ])->columns(2)->collapsible(),
 
                         Section::make('Product Attributes')
                             ->description('All attributes are optional.')
@@ -191,7 +233,7 @@ class ProductResource extends Resource
                                     ->inline(false)
                                     ->required(),
 
-                                Toggle::make('featured')
+                                Toggle::make('is_featured')
                                     ->label('Featured')
                                     ->inline(false)
                                     ->required(),
@@ -262,7 +304,7 @@ class ProductResource extends Resource
                         true => 'Available',
                         false => 'Unavailable',
                     ]),
-                SelectFilter::make('featured')
+                SelectFilter::make('is_featured')
                     ->label('Featured')
                     ->options([
                         true => 'Featured',

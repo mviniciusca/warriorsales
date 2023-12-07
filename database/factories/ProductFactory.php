@@ -24,7 +24,7 @@ class ProductFactory extends Factory
                 . $this->faker->numberBetween(1, 6) .
                 '.jpg',
             'description' => $this->faker->paragraph,
-            'featured' => $this->faker->boolean,
+            'is_featured' => $this->faker->boolean,
             'is_active' => $this->faker->boolean,
             'brand_id' => $this->faker->numberBetween(1, 5),
             'category_id' => $this->faker->numberBetween(1, 5),

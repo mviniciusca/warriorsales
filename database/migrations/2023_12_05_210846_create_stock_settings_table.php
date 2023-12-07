@@ -15,8 +15,8 @@ return new class() extends Migration
             $table->id();
             $table->foreignId('stock_id')->constrained()->onDelete('cascade');
             $table->string('stock_status');
-            $table->dateTime('stock_availability_date')->nullable()->default(now());
-            $table->dateTime('stock_eda')->nullable();
+            $table->date('stock_availability_date')->nullable()->default(now());
+            $table->date('stock_eda')->nullable()->default(now());
             $table->timestamps();
         });
     }

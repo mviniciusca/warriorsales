@@ -18,7 +18,7 @@ class StockSettingFactory extends Factory
     {
         return [
             'stock_status' => $this->faker->randomElement(['in-stock', 'out-of-stock', 'low-stock', 'pre-order', 'discontinued']),
-            'stock_availability_date' => $this->faker->dateTimeBetween('now', '+1 year'),
+            'stock_availability_date' => $this->faker->date('Y-m-d', 'now'),
             'stock_eda' => $this->faker->dateTimeBetween('now', '+1 year'),
         ];
     }

@@ -18,7 +18,7 @@ return new class() extends Migration
             $table->decimal('price', 10, 2);
             $table->string('image');
             $table->text('description');
-            $table->boolean('featured')->default(false);
+            $table->boolean('is_featured')->default(false);
             $table->boolean('is_active')->default(false);
             $table->foreignId('category_id');
             $table->foreignId('brand_id')->nullable();
