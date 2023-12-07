@@ -49,12 +49,14 @@ class ProductResource extends Resource
 
                                 TextInput::make('name')
                                     ->label('Product Name')
+                                    ->placeholder('---')
                                     ->live()
                                     ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state)))
                                     ->lazy()
                                     ->required(),
 
                                 TextInput::make('slug')
+                                    ->placeholder('generated automatically')
                                     ->prefix('URL')
                                     ->suffix('.html')
                                     ->required()
@@ -65,45 +67,87 @@ class ProductResource extends Resource
                                     ->columnSpanFull(),
                             ])->columns(2),
 
-                        Section::make('Inventory')
+                        Section::make('Image Slideshow')
+                            ->description('Upload a product image. Up to 5 images can be uploaded.')
+                            ->icon('heroicon-o-photo')
+                            ->relationship('imageGallery')
+                            ->schema([
+                                Toggle::make('is_active')
+                                    ->default(true)
+                                    ->label('Active')
+                                    ->inline(false)
+                                    ->required()
+                                    ->columnSpan(1),
+                                FileUpload::make('images')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->imageEditorAspectRatios([
+                                        '16:9',
+                                        '4:3',
+                                        '1:1',
+                                    ])
+                                    ->multiple()
+                                    ->directory('product/image-gallery')
+                                    ->reorderable()
+                                    ->label('')
+                                    ->required()
+                                    ->columnSpan(5),
+                            ])->collapsed()->columns(6),
+
+                        Section::make('Inventory Information')
                             ->icon('heroicon-o-cube')
                             ->relationship('stock')
                             ->schema([
                                 TextInput::make('sku')
+                                    ->placeholder('---')
+                                    ->label('SKU')
+                                    ->helperText('Stock Keeping Unit')
                                     ->required(),
                                 TextInput::make('barcode')
-                                    ->required(),
+                                    ->placeholder('---')
+                                    ->helperText('Leave blank if you don\'t have a barcode.'),
                                 TextInput::make('quantity')
+                                    ->placeholder('---')
+                                    ->helperText('The current quantity of this product in stock.')
                                     ->integer()
                                     ->required(),
                                 TextInput::make('security_quantity')
+                                    ->placeholder('---')
+                                    ->helperText('The minimum quantity of this product that should be in stock.')
                                     ->integer()
                                     ->required(),
                             ])->columns(2),
 
                         Section::make('Product Attributes')
+                            ->description('All attributes are optional.')
                             ->relationship('attribute')
                             ->icon('heroicon-o-bookmark')
                             ->schema([
                                 TextInput::make('weight')
+                                    ->placeholder('---')
                                     ->label('Weight (g)'),
                                 TextInput::make('size')
-                                    ->label('Size (cm)'),
+                                    ->placeholder('---')
+                                    ->label('Size'),
                                 TextInput::make('capacity')
+                                    ->placeholder('---')
                                     ->label('Capacity (ml)'),
                                 TextInput::make('color')
+                                    ->placeholder('---')
                                     ->label('Color'),
                                 TextInput::make('power')
+                                    ->placeholder('---')
                                     ->label('Power (W)'),
                                 TextInput::make('voltage')
+                                    ->placeholder('---')
                                     ->label('Voltage (V)'),
                                 TextInput::make('dimension')
+                                    ->placeholder('---')
                                     ->label('Dimension (cm)'),
                                 TextInput::make('warranty')
+                                    ->placeholder('---')
                                     ->label('Warranty (month)'),
                             ])->columns(4),
-
-
 
                     ])->columnSpan(2),
                 Group::make()
@@ -113,6 +157,8 @@ class ProductResource extends Resource
                             ->icon('heroicon-o-currency-dollar')
                             ->schema([
                                 TextInput::make('price')
+                                    ->placeholder('---')
+                                    ->label('Price')
                                     ->prefix('$')
                                     ->required(),
                             ])->columns(2),
@@ -122,15 +168,22 @@ class ProductResource extends Resource
                             ->schema([
                                 FileUpload::make('image')
                                     ->image()
+                                    ->imageEditor()
+                                    ->reorderable()
+                                    ->imageEditorAspectRatios([
+                                        '16:9',
+                                        '4:3',
+                                        '1:1',
+                                    ])
                                     ->directory('product')
+                                    ->maxFiles(5)
                                     ->label('')
                                     ->required(),
-                            ])->collapsed(),
+                            ])->collapsible(),
 
 
                         Section::make('Product Visibility')
                             ->icon('heroicon-o-eye')
-                            ->description('Control the visibility of this product.')
                             ->schema([
 
                                 Toggle::make('is_active')
@@ -162,21 +215,12 @@ class ProductResource extends Resource
                                     ->searchDebounce(500),
                             ]),
 
-                        Section::make('SEO')
-                            ->icon('heroicon-o-key')
-                            ->schema([
-                                TextInput::make('meta_title')
-                                    ->required(),
-                                TextInput::make('meta_description')
-                                    ->required(),
-                            ]),
                     ])->columnSpan(1),
             ])->columns(3);
     }
     public static function table(Table $table): Table
     {
         return $table
-            ->striped()
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
                     ->label(''),

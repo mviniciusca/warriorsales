@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use App\Models\Attribute;
 use App\Models\Brand;
-use App\Models\Category;
 use App\Models\Stock;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Category;
+use App\Models\Attribute;
+use App\Models\ImageGallery;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Product extends Model
 {
@@ -50,4 +51,8 @@ class Product extends Model
         return $this->belongsTo(Brand::class);
     }
 
+    public function imageGallery()
+    {
+        return $this->hasOne(ImageGallery::class);
+    }
 }
