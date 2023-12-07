@@ -27,8 +27,11 @@ use App\Filament\Resources\BrandResource\RelationManagers;
 class BrandResource extends Resource
 {
     protected static ?string $model = Brand::class;
+
     protected static ?string $navigationGroup = 'Store';
+
     protected static ?string $navigationParentItem = 'Products';
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form

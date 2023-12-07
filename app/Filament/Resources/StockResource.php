@@ -20,10 +20,15 @@ use App\Filament\Resources\StockResource\RelationManagers;
 class StockResource extends Resource
 {
     protected static ?string $model = Stock::class;
+
     protected static ?string $navigationGroup = 'Store';
+
     protected static ?string $navigationParentItem = 'Products';
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
     protected static ?string $navigationLabel = 'Stock';
+
     public static function form(Form $form): Form
     {
         return $form

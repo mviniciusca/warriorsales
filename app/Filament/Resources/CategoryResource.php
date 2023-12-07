@@ -25,9 +25,10 @@ class CategoryResource extends Resource
     protected static ?string $model = Category::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
-    protected static ?string $navigationGroup = 'Store';
-    protected static ?string $navigationParentItem = 'Products';
 
+    protected static ?string $navigationGroup = 'Store';
+
+    protected static ?string $navigationParentItem = 'Products';
 
     public static function form(Form $form): Form
     {

@@ -191,7 +191,7 @@ class ProductResource extends Resource
                                     ->label('Warranty (month)'),
                             ])->columns(4),
 
-                    ])->columnSpan(2),
+                    ])->columnSpan(3),
                 Group::make()
                     ->schema([
 
@@ -203,7 +203,7 @@ class ProductResource extends Resource
                                     ->label('Price')
                                     ->prefix('$')
                                     ->required(),
-                            ])->columns(2),
+                            ]),
 
                         Section::make('Product Image')
                             ->icon('heroicon-o-photo')
@@ -258,7 +258,7 @@ class ProductResource extends Resource
                             ]),
 
                     ])->columnSpan(1),
-            ])->columns(3);
+            ])->columns(4);
     }
     public static function table(Table $table): Table
     {
